@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ be finite-dimensional complex quantum systems, and let $\\mathcal N:A\\to B$ be a completely positive trace-preserving linear map.",
+      "id": "finite-dimensional-channel",
+      "lean_fragment": "∀ (A B : Type) (fA : Fintype A) (dA : DecidableEq A)\n    (fB : Fintype B) (dB : DecidableEq B),\n    letI := fA\n    letI := dA\n    letI := fB\n    letI := dB\n    ∀ channel : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ),\n      (∀ X : CStarMatrix A A ℂ, Matrix.trace (channel X) = Matrix.trace X) →\n      let amplify {R : Type} (X : Matrix (R × A) (R × A) ℂ) :\n          Matrix (R × B) (R × B) ℂ :=\n        fun i j =>\n          (CStarMatrix.ofMatrix.symm\n            (channel (CStarMatrix.ofMatrix (fun a b => X (i.1, a) (j.1, b))))) i.2 j.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The supremum ranges over all finite-dimensional quantum reference systems $R$ and all joint density states satisfying the displayed conditions.",
+      "id": "reference-and-density-states",
+      "lean_fragment": "sSup (insert 0 {ratio : ℝ | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n          letI := fR\n          letI := dR\n          ∃ rho sigma : Matrix (R × A) (R × A) ℂ,\n            rho.PosSemidef ∧ rho.trace = 1 ∧ sigma.PosSemidef ∧ sigma.trace = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\gamma\\ge 1$ define the hockey-stick divergence by\n$$\nE_\\gamma(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\bigl[(\\rho-\\gamma\\sigma)_+\\bigr],\n$$\nwhere $X_+$ is the positive part of the Hermitian matrix $X$.",
+      "id": "hockey-stick-divergence",
+      "lean_fragment": "let hockeyStick {n : Type} [Fintype n] [DecidableEq n]\n      (gamma : ℝ) (rho sigma : Matrix n n ℂ) : ℝ :=\n    (Matrix.trace ((rho - gamma • sigma)⁺)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\rho_R=\\operatorname{Tr}_A\\rho_{RA}$ and $\\sigma_R=\\operatorname{Tr}_A\\sigma_{RA}$ for the reference marginals.",
+      "id": "reference-marginals",
+      "lean_fragment": "let marginal {R A : Type} [Fintype A]\n      (X : Matrix (R × A) (R × A) ℂ) : Matrix R R ℂ :=\n    fun i j => ∑ a : A, X (i, a) (j, a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such channel $\\mathcal N$ and each $\\gamma\\ge 1$, define the complete contraction coefficient\n$$\n\\eta^c_\\gamma(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\quad 0<E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{E_\\gamma\\bigl((\\operatorname{id}_R\\otimes\\mathcal N)(\\rho_{RA})\\Vert\n(\\operatorname{id}_R\\otimes\\mathcal N)(\\sigma_{RA})\\bigr)}\n{E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$",
+      "id": "complete-coefficient-ratio",
+      "lean_fragment": "let coefficient (gamma : ℝ) (orthogonal : Bool) : ℝ :=\n        sSup (insert 0 {ratio : ℝ | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n          letI := fR\n          letI := dR\n          ∃ rho sigma : Matrix (R × A) (R × A) ℂ,\n            rho.PosSemidef ∧ rho.trace = 1 ∧ sigma.PosSemidef ∧ sigma.trace = 1 ∧\n            marginal rho = marginal sigma ∧ (orthogonal = true → rho * sigma = 0) ∧\n            0 < hockeyStick gamma rho sigma ∧\n            ratio = hockeyStick gamma (amplify rho) (amplify sigma) /\n              hockeyStick gamma rho sigma})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set either coefficient to zero if its admissible set is empty.",
+      "id": "empty-admissible-family",
+      "lean_fragment": "let coefficient (gamma : ℝ) (orthogonal : Bool) : ℝ :=\n        sSup (insert 0 {ratio : ℝ | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\eta^c_{\\gamma,\\perp}(\\mathcal N)$ by adding $\\rho_{RA}\\sigma_{RA}=0$ to these conditions. This requires orthogonal supports and allows mixed states.",
+      "id": "orthogonal-pairs",
+      "lean_fragment": "∃ rho sigma : Matrix (R × A) (R × A) ℂ,\n            rho.PosSemidef ∧ rho.trace = 1 ∧ sigma.PosSemidef ∧ sigma.trace = 1 ∧\n            marginal rho = marginal sigma ∧ (orthogonal = true → rho * sigma = 0) ∧\n            0 < hockeyStick gamma rho sigma ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta^c_{\\gamma,\\perp}(\\mathcal N)&=\\eta^c_\\gamma(\\mathcal N)\n&&\\text{for every }\\gamma\\ge 1,\\\\",
+      "id": "orthogonal-reduction",
+      "lean_fragment": "(∀ gamma : ℝ, 1 ≤ gamma → coefficient gamma true = coefficient gamma false) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta^c_{\\gamma_2}(\\mathcal N)&\\le\\eta^c_{\\gamma_1}(\\mathcal N)\n&&\\text{for every }1\\le\\gamma_1\\le\\gamma_2.",
+      "id": "parameter-monotonicity",
+      "lean_fragment": "AntitoneOn (fun gamma => coefficient gamma false) (Set.Ici 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d65a4817e101747a0496a1d92fa7354054bb9d02",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes both questions for the complete hockey-stick contraction coefficient of finite-dimensional quantum channels. The optimization keeps the reference marginals equal and permits mixed orthogonal states.",
+      "credit": "Christoph Hirche, Ian George, Theshani Nuradha, and Mark M. Wilde posed the questions in the first version of their paper. The Trureturing team formalized a binary channel that refutes both assertions.",
+      "motivation": "Orthogonal-input reduction would simplify optimization with a quantum reference and make the complete coefficient nonincreasing as the divergence parameter grows.",
+      "statement": "For each such channel $\\mathcal N$ and each $\\gamma\\ge 1$, define the complete contraction coefficient\n$$\n\\eta^c_\\gamma(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\quad 0<E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{E_\\gamma\\bigl((\\operatorname{id}_R\\otimes\\mathcal N)(\\rho_{RA})\\Vert\n(\\operatorname{id}_R\\otimes\\mathcal N)(\\sigma_{RA})\\bigr)}\n{E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$\nThe supremum ranges over all finite-dimensional quantum reference systems $R$ and all joint density states satisfying the displayed conditions. Define $\\eta^c_{\\gamma,\\perp}(\\mathcal N)$ by adding $\\rho_{RA}\\sigma_{RA}=0$ to these conditions. This requires orthogonal supports and allows mixed states. Set either coefficient to zero if its admissible set is empty.\n\nCan the optimization always be restricted to orthogonal states? Does the unrestricted coefficient always vary nonincreasingly with $\\gamma$? The two assertions are that every finite-dimensional channel $\\mathcal N$ satisfies both\n$$\n\\begin{aligned}\n\\eta^c_{\\gamma,\\perp}(\\mathcal N)&=\\eta^c_\\gamma(\\mathcal N)\n&&\\text{for every }\\gamma\\ge 1,\\\\\n\\eta^c_{\\gamma_2}(\\mathcal N)&\\le\\eta^c_{\\gamma_1}(\\mathcal N)\n&&\\text{for every }1\\le\\gamma_1\\le\\gamma_2.\n\\end{aligned}\n$$",
+      "title": "Orthogonal-state reduction and monotonicity of the complete hockey-stick contraction coefficient"
+    },
+    "zh": {
+      "contribution": "本题对有限维量子信道的完全曲棍球棒收缩系数形式化两项提问。优化要求两态的参考边缘相等，正交限制允许使用混态。",
+      "credit": "Christoph Hirche、Ian George、Theshani Nuradha 和 Mark M. Wilde 在论文第一版提出这两项问题。Trureturing 团队形式化了一个同时否证两项断言的二元信道。",
+      "motivation": "若可将优化限于正交输入态，有量子参考系统时的优化便能简化，并可推出完全收缩系数随散度参数增大而单调不增。",
+      "statement": "对任一这样的信道 $\\mathcal N$ 和任意 $\\gamma\\ge 1$，定义完全收缩系数\n$$\n\\eta^c_\\gamma(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\quad 0<E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{E_\\gamma\\bigl((\\operatorname{id}_R\\otimes\\mathcal N)(\\rho_{RA})\\Vert\n(\\operatorname{id}_R\\otimes\\mathcal N)(\\sigma_{RA})\\bigr)}\n{E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$\n上确界遍历所有有限维量子参考系统 $R$，以及满足所列条件的所有联合密度态。在相同条件上再加 $\\rho_{RA}\\sigma_{RA}=0$，得到 $\\eta^c_{\\gamma,\\perp}(\\mathcal N)$。这个条件要求两态的支撑空间正交，允许混态。任一系数对应的可行集合为空时，取其值为零。\n\n优化是否总可以限于正交态？不加正交限制的系数是否总随 $\\gamma$ 单调不增？这两个判断分别要求每个有限维信道 $\\mathcal N$ 都满足\n$$\n\\begin{aligned}\n\\eta^c_{\\gamma,\\perp}(\\mathcal N)&=\\eta^c_\\gamma(\\mathcal N)\n&&\\text{对所有 }\\gamma\\ge 1,\\\\\n\\eta^c_{\\gamma_2}(\\mathcal N)&\\le\\eta^c_{\\gamma_1}(\\mathcal N)\n&&\\text{对所有 }1\\le\\gamma_1\\le\\gamma_2.\n\\end{aligned}\n$$",
+      "title": "完全曲棍球棒收缩系数的正交态约化与单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205153-2BF0-CompleteHockeyStickOrthogonalReductionAndMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Finite matrices give finite divergence values. Zero input divergence is excluded, and the inserted zero implements the empty-family convention. Proposition Eight covers the trace-distance endpoint.",
+    "correspondence": {
+      "conclusion": "The first conjunct states equality of the two suprema at every eligible parameter. The second states nonincreasing dependence of the unrestricted complete coefficient.",
+      "correspondence": "Blockwise channel application, the summed reference marginal, and the real trace of the matrix positive part realize the displayed definitions. The Boolean flag adds the requested support condition.",
+      "definitions": "The target instantiates the complete coefficient from Definition Two with the Section Five hockey-stick divergence and applies the denominator convention in Remark Two.",
+      "hypotheses": "Finite-dimensional complex systems, completely positive trace-preserving channels, joint density matrices and equal reference marginals give the domain. The ratio requires a strictly positive input divergence.",
+      "reviewer": "site-review-hc92TmoaydnYUiU17Bow_9KGRdH_CJkWdqlDh6VOxdk",
+      "scope": "This entry covers the complete-coefficient part of the first-bullet question and the complete-coefficient instance of Remark Six. The conditional coefficient has its own optimization and catalogue entry.",
+      "source_statement": "The first bullet of Section Nine asks about orthogonal-state reduction beyond the trace-distance result of Proposition Eight. Remark Six explicitly asks about parameter monotonicity with a reference."
+    },
+    "dependencies": "The frozen target depends on Mathlib for complex matrices, the positive part, completely positive maps and real order. The later fixed Trureturing theorem supplies the disproof.",
+    "domains": "The index types encode arbitrary finite input, output and reference dimensions. The parameter domain is the real closed ray starting at one. Density matrices may be mixed.",
+    "nonvacuity": "The identity channel on a two-dimensional system with a trivial reference admits two coordinate projections, which give a positive denominator for every allowed parameter.",
+    "preparer": "site-publication-d65a4817e101747a0496a1d92fa7354054bb9d02",
+    "reviewer": "site-review-hc92TmoaydnYUiU17Bow_9KGRdH_CJkWdqlDh6VOxdk",
+    "source_sha256": "e74c020b2a0370b769cc30d1bf7b9c5f15d93230cc59a0366e7c9c8e6b952d25",
+    "target_digest": "e1cb1bd2f5f4b7f74ccde84e0a735f7a1ce72c697b741d55258a7fab36c3b664"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Ian George",
+      "Theshani Nuradha",
+      "Mark M. Wilde"
+    ],
+    "locator": "Section Nine, first bullet, page seventy-two. Remark Six and Proposition Eight, page forty. Definition Two, complete contraction coefficient, page eight. Remark Two, page nine. Section Five, definition of the hockey-stick divergence, page thirty-seven.",
+    "path": "README.md",
+    "prior_credit": "The four authors posed the orthogonal-state question in their conclusion and asked about monotonicity in Remark Six. The Trureturing team formalized a single channel that refutes both assertions for the complete coefficient.",
+    "revision": "d65a4817e101747a0496a1d92fa7354054bb9d02",
+    "sha256": "e74c020b2a0370b769cc30d1bf7b9c5f15d93230cc59a0366e7c9c8e6b952d25"
+  },
+  "source_digest": "e74c020b2a0370b769cc30d1bf7b9c5f15d93230cc59a0366e7c9c8e6b952d25",
+  "sources": {
+    "README.md": {
+      "sha256": "e74c020b2a0370b769cc30d1bf7b9c5f15d93230cc59a0366e7c9c8e6b952d25"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let hockeyStick {n : Type} [Fintype n] [DecidableEq n]\n      (gamma : ℝ) (rho sigma : Matrix n n ℂ) : ℝ :=\n    (Matrix.trace ((rho - gamma • sigma)⁺)).re\n  let marginal {R A : Type} [Fintype A]\n      (X : Matrix (R × A) (R × A) ℂ) : Matrix R R ℂ :=\n    fun i j => ∑ a : A, X (i, a) (j, a)\n  ∀ (A B : Type) (fA : Fintype A) (dA : DecidableEq A)\n    (fB : Fintype B) (dB : DecidableEq B),\n    letI := fA\n    letI := dA\n    letI := fB\n    letI := dB\n    ∀ channel : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ),\n      (∀ X : CStarMatrix A A ℂ, Matrix.trace (channel X) = Matrix.trace X) →\n      let amplify {R : Type} (X : Matrix (R × A) (R × A) ℂ) :\n          Matrix (R × B) (R × B) ℂ :=\n        fun i j =>\n          (CStarMatrix.ofMatrix.symm\n            (channel (CStarMatrix.ofMatrix (fun a b => X (i.1, a) (j.1, b))))) i.2 j.2\n      let coefficient (gamma : ℝ) (orthogonal : Bool) : ℝ :=\n        sSup (insert 0 {ratio : ℝ | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n          letI := fR\n          letI := dR\n          ∃ rho sigma : Matrix (R × A) (R × A) ℂ,\n            rho.PosSemidef ∧ rho.trace = 1 ∧ sigma.PosSemidef ∧ sigma.trace = 1 ∧\n            marginal rho = marginal sigma ∧ (orthogonal = true → rho * sigma = 0) ∧\n            0 < hockeyStick gamma rho sigma ∧\n            ratio = hockeyStick gamma (amplify rho) (amplify sigma) /\n              hockeyStick gamma rho sigma})\n      (∀ gamma : ℝ, 1 ≤ gamma → coefficient gamma true = coefficient gamma false) ∧\n        AntitoneOn (fun gamma => coefficient gamma false) (Set.Ici 1)\n",
+    "state": "preparing",
+    "target_digest": "e1cb1bd2f5f4b7f74ccde84e0a735f7a1ce72c697b741d55258a7fab36c3b664"
+  },
+  "target_id": "proposition"
+}

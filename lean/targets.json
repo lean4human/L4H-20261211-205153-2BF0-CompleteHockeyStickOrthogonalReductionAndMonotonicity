@@ -24,6 +24,30 @@
           "value": "本题判定正交约束能否简化完全收缩系数的优化，以及存在量子边信息时增大散度参数是否可能提高该系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Finite matrices give finite divergence values. Zero input divergence is excluded, and the inserted zero implements the empty-family convention. Proposition Eight covers the trace-distance endpoint.",
+        "correspondence": {
+          "conclusion": "The first conjunct states equality of the two suprema at every eligible parameter. The second states nonincreasing dependence of the unrestricted complete coefficient.",
+          "correspondence": "Blockwise channel application, the summed reference marginal, and the real trace of the matrix positive part realize the displayed definitions. The Boolean flag adds the requested support condition.",
+          "definitions": "The target instantiates the complete coefficient from Definition Two with the Section Five hockey-stick divergence and applies the denominator convention in Remark Two.",
+          "hypotheses": "Finite-dimensional complex systems, completely positive trace-preserving channels, joint density matrices and equal reference marginals give the domain. The ratio requires a strictly positive input divergence.",
+          "reviewer": "site-review-hc92TmoaydnYUiU17Bow_9KGRdH_CJkWdqlDh6VOxdk",
+          "scope": "This entry covers the complete-coefficient part of the first-bullet question and the complete-coefficient instance of Remark Six. The conditional coefficient has its own optimization and catalogue entry.",
+          "source_statement": "The first bullet of Section Nine asks about orthogonal-state reduction beyond the trace-distance result of Proposition Eight. Remark Six explicitly asks about parameter monotonicity with a reference."
+        },
+        "dependencies": "The frozen target depends on Mathlib for complex matrices, the positive part, completely positive maps and real order. The later fixed Trureturing theorem supplies the disproof.",
+        "domains": "The index types encode arbitrary finite input, output and reference dimensions. The parameter domain is the real closed ray starting at one. Density matrices may be mixed.",
+        "evidence": {
+          "audit_sha256": "3b17ff452439f8d8003004f67b861c611dc11912a96111aab364925977d9c8bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4348fa680ee5861a40878dd544913b89cdbb7f994f5c43f1fa1fe48d933db6b5"
+        },
+        "nonvacuity": "The identity channel on a two-dimensional system with a trivial reference admits two coordinate projections, which give a positive denominator for every allowed parameter.",
+        "preparer": "site-publication-d65a4817e101747a0496a1d92fa7354054bb9d02",
+        "reviewer": "site-review-hc92TmoaydnYUiU17Bow_9KGRdH_CJkWdqlDh6VOxdk",
+        "source_sha256": "e74c020b2a0370b769cc30d1bf7b9c5f15d93230cc59a0366e7c9c8e6b952d25",
+        "target_digest": "e1cb1bd2f5f4b7f74ccde84e0a735f7a1ce72c697b741d55258a7fab36c3b664"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -37,7 +61,7 @@
         "revision": "d65a4817e101747a0496a1d92fa7354054bb9d02",
         "sha256": "e74c020b2a0370b769cc30d1bf7b9c5f15d93230cc59a0366e7c9c8e6b952d25"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1cb1bd2f5f4b7f74ccde84e0a735f7a1ce72c697b741d55258a7fab36c3b664"
     }
   }
