@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205153-2BF0-CompleteHockeyStickOrthogonalReductionAndMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each such channel $\\mathcal N$ and each $\\gamma\\ge 1$, define the complete contraction coefficient\n$$\n\\eta^c_\\gamma(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\quad 0<E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{E_\\gamma\\bigl((\\operatorname{id}_R\\otimes\\mathcal N)(\\rho_{RA})\\Vert\n(\\operatorname{id}_R\\otimes\\mathcal N)(\\sigma_{RA})\\bigr)}\n{E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$\nThe supremum ranges over all finite-dimensional quantum reference systems $R$ and all joint density states satisfying the displayed conditions. Define $\\eta^c_{\\gamma,\\perp}(\\mathcal N)$ by adding $\\rho_{RA}\\sigma_{RA}=0$ to these conditions. This requires orthogonal supports and allows mixed states. Set either coefficient to zero if its admissible set is empty.\n\nCan the optimization always be restricted to orthogonal states? Does the unrestricted coefficient always vary nonincreasingly with $\\gamma$? The two assertions are that every finite-dimensional channel $\\mathcal N$ satisfies both\n$$\n\\begin{aligned}\n\\eta^c_{\\gamma,\\perp}(\\mathcal N)&=\\eta^c_\\gamma(\\mathcal N)\n&&\\text{for every }\\gamma\\ge 1,\\\\\n\\eta^c_{\\gamma_2}(\\mathcal N)&\\le\\eta^c_{\\gamma_1}(\\mathcal N)\n&&\\text{for every }1\\le\\gamma_1\\le\\gamma_2.\n\\end{aligned}\n$$",
+          "title": "Orthogonal-state reduction and monotonicity of the complete hockey-stick contraction coefficient",
+          "value": "This question determines whether orthogonality can simplify the complete contraction optimization and whether changing the divergence parameter can increase the coefficient in the presence of quantum side information."
+        },
+        "zh": {
+          "statement": "对任一这样的信道 $\\mathcal N$ 和任意 $\\gamma\\ge 1$，定义完全收缩系数\n$$\n\\eta^c_\\gamma(\\mathcal N)=\n\\sup_{\\substack{R,\\rho_{RA},\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\quad 0<E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{E_\\gamma\\bigl((\\operatorname{id}_R\\otimes\\mathcal N)(\\rho_{RA})\\Vert\n(\\operatorname{id}_R\\otimes\\mathcal N)(\\sigma_{RA})\\bigr)}\n{E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$\n上确界遍历所有有限维量子参考系统 $R$，以及满足所列条件的所有联合密度态。在相同条件上再加 $\\rho_{RA}\\sigma_{RA}=0$，得到 $\\eta^c_{\\gamma,\\perp}(\\mathcal N)$。这个条件要求两态的支撑空间正交，允许混态。任一系数对应的可行集合为空时，取其值为零。\n\n优化是否总可以限于正交态？不加正交限制的系数是否总随 $\\gamma$ 单调不增？这两个判断分别要求每个有限维信道 $\\mathcal N$ 都满足\n$$\n\\begin{aligned}\n\\eta^c_{\\gamma,\\perp}(\\mathcal N)&=\\eta^c_\\gamma(\\mathcal N)\n&&\\text{对所有 }\\gamma\\ge 1,\\\\\n\\eta^c_{\\gamma_2}(\\mathcal N)&\\le\\eta^c_{\\gamma_1}(\\mathcal N)\n&&\\text{对所有 }1\\le\\gamma_1\\le\\gamma_2.\n\\end{aligned}\n$$",
+          "title": "完全曲棍球棒收缩系数的正交态约化与单调性",
+          "value": "本题判定正交约束能否简化完全收缩系数的优化，以及存在量子边信息时增大散度参数是否可能提高该系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche",
+          "Ian George",
+          "Theshani Nuradha",
+          "Mark M. Wilde"
+        ],
+        "locator": "Section Nine, first bullet, page seventy-two. Remark Six and Proposition Eight, page forty. Definition Two, complete contraction coefficient, page eight. Remark Two, page nine. Section Five, definition of the hockey-stick divergence, page thirty-seven.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed the orthogonal-state question in their conclusion and asked about monotonicity in Remark Six. The Trureturing team formalized a single channel that refutes both assertions for the complete coefficient.",
+        "revision": "d65a4817e101747a0496a1d92fa7354054bb9d02",
+        "sha256": "e74c020b2a0370b769cc30d1bf7b9c5f15d93230cc59a0366e7c9c8e6b952d25"
+      },
+      "state": "preparing",
+      "target_digest": "e1cb1bd2f5f4b7f74ccde84e0a735f7a1ce72c697b741d55258a7fab36c3b664"
+    }
+  }
 }
