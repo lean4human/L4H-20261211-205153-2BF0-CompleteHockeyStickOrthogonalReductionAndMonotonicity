@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantification allows one-dimensional systems. An empty index dimension adds only vacuous or zero-coefficient cases.",
+      "clause": "finite-dimensional-channel",
+      "conclusion": "Any such channel is subject to both the orthogonal reduction and the monotonicity assertion.",
+      "definitions": "Finite index types describe complex matrix algebras. The completely positive map is complex linear.",
+      "dependencies": "Mathlib supplies the map structure. The target applies that map to each block indexed by a pair of reference coordinates.",
+      "hypotheses": "Trace preservation applies to every input matrix. Complete positivity is part of the map type.",
+      "nonvacuity": "The identity on two-dimensional matrices is a completely positive trace-preserving channel in the domain.",
+      "quantifiers": "The claim ranges over both finite system dimensions and each channel between the corresponding matrix algebras.",
+      "scope_and_credit": "This is the quantum-channel setting of Definition Two in the first version by Hirche, George, Nuradha, and Wilde.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional reference is allowed. An empty reference admits no joint trace-one state.",
+      "clause": "reference-and-density-states",
+      "conclusion": "Each ratio may use any admissible pair of joint density states for any finite quantum reference.",
+      "definitions": "Positive semidefiniteness and trace one characterize each joint density matrix.",
+      "dependencies": "The finite product index gives the joint space. The following predicate applies equality of marginals to the same pair.",
+      "hypotheses": "The reference carries a finite indexing instance. Both matrices separately satisfy positivity and trace normalization.",
+      "nonvacuity": "A trivial reference and two distinct coordinate projections on a two-dimensional input supply an admissible pair.",
+      "quantifiers": "The supremum ranges over all finite reference dimensions and both admissible joint input states.",
+      "scope_and_credit": "The complete optimization in the paper allows a quantum reference and arbitrary density states, including mixed states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter one gives the trace-distance specialization. In finite dimension the trace is finite.",
+      "clause": "hockey-stick-divergence",
+      "conclusion": "The real part of the trace gives the real positive-part trace with the displayed order of arguments.",
+      "definitions": "The divergence is the trace of the positive part of the first state minus the parameter times the second state.",
+      "dependencies": "Mathlib supplies the positive part and matrix trace. Positivity of the positive part makes the trace nonnegative.",
+      "hypotheses": "The two positive semidefinite states are Hermitian, so the difference with a real scalar is Hermitian.",
+      "nonvacuity": "Orthogonal density states give divergence one for every allowed parameter and provide legitimate denominators.",
+      "quantifiers": "The divergence is used at every real parameter at least one and for each ordered input or output pair.",
+      "scope_and_credit": "Section Five defines this hockey-stick divergence and explains its trace-distance endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional reference, the partial trace over the input gives the trace-one scalar for either state.",
+      "clause": "reference-marginals",
+      "conclusion": "The formal marginal gives the reference matrix obtained by tracing over the input system.",
+      "definitions": "The partial trace sums entries with a common input coordinate and preserves the two reference coordinates.",
+      "dependencies": "A finite sum defines each marginal entry. The coefficient predicate compares those two matrices.",
+      "hypotheses": "The complete coefficient requires equality of the reference marginals of the two joint states.",
+      "nonvacuity": "Orthogonal input states tensored with the same reference state satisfy the equality of marginals.",
+      "quantifiers": "Both joint states give reference marginals for each finite reference and input system in the optimization.",
+      "scope_and_credit": "The equal-marginal condition is the constraint in the complete coefficient of Equation Two dot Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite matrices give a finite real denominator. The positivity test excludes zero even for distinct input states.",
+      "clause": "complete-coefficient-ratio",
+      "conclusion": "The real supremum of the admissible ratios, with the false flag, is the unrestricted complete coefficient.",
+      "definitions": "The numerator is the output joint divergence after blockwise application of the channel. The denominator is the joint input divergence.",
+      "dependencies": "The ratio uses the hockey-stick divergence, input partial trace, channel amplification, and the real supremum.",
+      "hypotheses": "Both states have trace one and are positive semidefinite. The reference marginals are equal and the denominator is strictly positive.",
+      "nonvacuity": "With the identity channel, distinct orthogonal coordinate states give ratio one. Every admitted ratio lies between zero and one by positivity and data processing.",
+      "quantifiers": "For each channel and eligible parameter, the supremum considers all finite reference dimensions and admissible joint density pairs.",
+      "scope_and_credit": "This specializes Equation Two dot Thirteen to the Section Five divergence and uses the denominator convention of Remark Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional input with equal reference marginals forces equal joint states and leaves no strictly positive denominator.",
+      "clause": "empty-admissible-family",
+      "conclusion": "Adding zero preserves a populated supremum and implements the stipulated zero for the empty family.",
+      "definitions": "Inserting zero makes the supremum equal to zero when there are no actual ratios.",
+      "dependencies": "Remark Two fixes the empty-family value. Positivity and data processing ensure a bounded family of nonnegative ratios.",
+      "hypotheses": "The numerator is a nonnegative positive-part trace and the denominator is strictly positive, so each actual ratio is nonnegative.",
+      "nonvacuity": "Distinct coordinate input states and a trivial reference give a populated family in input dimension two.",
+      "quantifiers": "The zero convention applies to every channel and allowed parameter with either choice of the orthogonal flag.",
+      "scope_and_credit": "The authors explicitly assign zero when no state pair has a strictly positive and finite denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For orthogonal density states, the positive part of the weighted difference is the first state, so the denominator is one.",
+      "clause": "orthogonal-pairs",
+      "conclusion": "The restricted and unrestricted sets use the same objective, and the orthogonality restriction permits mixed states.",
+      "definitions": "Two positive semidefinite matrices have zero product exactly when their ranges are orthogonal.",
+      "dependencies": "Matrix multiplication expresses the orthogonality test. Positive semidefiniteness gives its support interpretation.",
+      "hypotheses": "The true flag activates the zero-product test alongside the unchanged equal-margin and density-state conditions.",
+      "nonvacuity": "Two distinct coordinate projections and a trivial reference give a pair with equal marginals and zero product.",
+      "quantifiers": "The restricted optimization considers every finite reference and every admissible density pair with orthogonal supports.",
+      "scope_and_credit": "The paragraph after Proposition Eight describes mixed orthogonal states. Section Nine asks whether this reduction extends to the hockey-stick case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition Eight establishes equality at parameter one. The target extends the question to the entire closed ray.",
+      "clause": "orthogonal-reduction",
+      "conclusion": "The first conjunct equates the restricted and unrestricted suprema for the same channel and the same parameter.",
+      "definitions": "The true flag gives the orthogonally restricted complete coefficient and the false flag gives its unrestricted counterpart.",
+      "dependencies": "The two sides use the same coefficient definition with the orthogonality flag set differently.",
+      "hypotheses": "The two optimizations share the density-state, equal-marginal, and positive-denominator conditions.",
+      "nonvacuity": "A two-dimensional input provides orthogonal admissible pairs, so the restriction compares populated ratio sets.",
+      "quantifiers": "For every finite-dimensional channel and every real parameter at least one, the assertion demands equality.",
+      "scope_and_credit": "This is the complete-coefficient subquestion of the first bullet in Section Nine by the four original paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal parameters are covered by reflexivity, and the smaller parameter may be exactly one.",
+      "clause": "parameter-monotonicity",
+      "conclusion": "The second conjunct states nonincreasing behavior of the unrestricted complete coefficient.",
+      "definitions": "The order property on the closed ray is that the unrestricted coefficient at the larger parameter is at most its value at the smaller parameter.",
+      "dependencies": "The proposition uses the real order and the unrestricted complete coefficient. The implication from orthogonal reduction uses the unit orthogonal denominator.",
+      "hypotheses": "The two parameters lie in the closed ray and are in increasing order. The channel and coefficient definition are fixed.",
+      "nonvacuity": "The parameters one and two form an ordered pair in the domain and are used by the later fixed binary-channel counterexample.",
+      "quantifiers": "Each finite-dimensional channel is tested at every ordered pair of real parameters in the domain beginning at one.",
+      "scope_and_credit": "Remark Six explicitly poses this question with reference systems. The fixed Trureturing statement refutes the complete version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4348fa680ee5861a40878dd544913b89cdbb7f994f5c43f1fa1fe48d933db6b5",
+  "repository": "lean4human/L4H-20261211-205153-2BF0-CompleteHockeyStickOrthogonalReductionAndMonotonicity",
+  "reviewer_operation": "site-review-hc92TmoaydnYUiU17Bow_9KGRdH_CJkWdqlDh6VOxdk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target agree with both complete-coefficient questions in the first version of the four authors’ paper. The audit covers the channel and state domains, the hockey-stick divergence and partial trace, the admissible ratio and its empty-family convention, and the directions of the orthogonal equality and parameter inequality. Proposition Eight supplies the known trace-distance endpoint. The later Trureturing counterexample is credited separately.",
+  "source_digest": "e74c020b2a0370b769cc30d1bf7b9c5f15d93230cc59a0366e7c9c8e6b952d25",
+  "target_id": "proposition"
+}
